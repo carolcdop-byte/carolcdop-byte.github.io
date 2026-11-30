@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------------
 (function () {
   var html = document.documentElement;
-  var boton = document.getElementById("idioma");
+  var botonesIdioma = document.querySelectorAll("[data-idioma]");
   var titulos = {
     es: "Carol de Oliveira · Salesforce Functional Lead",
     en: "Carol de Oliveira · Salesforce Functional Lead"
@@ -11,8 +11,7 @@
   function aplicar(lang) {
     html.lang = lang;
     document.title = titulos[lang];
-    boton.textContent = lang === "es" ? "EN" : "ES";
-    boton.setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
+    botonesIdioma.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-idioma") === lang)); });
     document.querySelectorAll("[data-alt-es]").forEach(function (el) {
       el.setAttribute("alt", el.getAttribute("data-alt-" + lang));
     });
@@ -24,10 +23,13 @@
   if (inicial !== "es") inicial = "en";
   var q = location.search.match(/[?&]lang=(es|en)/);
   if (q) inicial = q[1];
-  boton.addEventListener("click", function () {
-    var nuevo = html.lang === "es" ? "en" : "es";
-    aplicar(nuevo);
-    try { localStorage.setItem("idioma-elegido", nuevo); } catch (e) {}
+  botonesIdioma.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var nuevo = b.getAttribute("data-idioma");
+      if (nuevo === html.lang) return; // así no se quita el reproductor abierto
+      aplicar(nuevo);
+      try { localStorage.setItem("idioma-elegido", nuevo); } catch (e) {}
+    });
   });
 
   // LinkedIn
@@ -48,11 +50,17 @@
     return el;
   }
   function pintarVideos(lang) {
+    var conVideo = 0;
     document.querySelectorAll("[data-video]").forEach(function (caja) {
       var id = idYoutube((VIDEOS[caja.getAttribute("data-video")] || {})[lang] || "");
       caja.textContent = ""; // al cambiar de idioma se quita el reproductor del otro
-      caja.hidden = !id;
-      if (!id) return;
+      caja.hidden = false;
+      caja.classList.toggle("video-pronto", !id);
+      if (!id) {
+        caja.appendChild(texto("span", "etiqueta-pronto", lang === "es" ? "Vídeo próximamente" : "Video coming soon"));
+        return;
+      }
+      conVideo++;
       var titulo = caja.getAttribute("data-titulo-" + lang);
       var b = document.createElement("button");
       b.type = "button";
@@ -74,6 +82,9 @@
       });
       caja.appendChild(b);
     });
+    // La cifra de la portada cuenta las demos con vídeo en el idioma activo
+    var cifra = document.getElementById("cifra-videos");
+    if (cifra) cifra.textContent = conVideo;
   }
 
   aplicar(inicial);

@@ -52,10 +52,10 @@ html[lang="en"]:not(.multi) [lang="es"]:not(html) { display: none !important; }
 .menu { display: flex; gap: 18px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
 .menu a { color: var(--blanco); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .menu a:hover { color: var(--amarillo); }
-.boton-idioma {
-  font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer;
-  background: var(--amarillo); color: var(--morado-oscuro); border: 0; border-radius: 999px; padding: 7px 14px;
-}
+.selector-idioma { display: flex; align-items: center; gap: 2px; flex: none; color: var(--crema); font-size: .85rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 3px; }
+.selector-idioma button { font: inherit; font-weight: 700; cursor: pointer; background: none; color: var(--blanco); border: 0; border-radius: 999px; padding: 3px 9px; }
+.selector-idioma button:hover { color: var(--amarillo); }
+.selector-idioma button[aria-pressed="true"] { background: var(--amarillo); color: var(--morado-oscuro); }
 .boton-menu { display: none; margin-left: auto; background: none; border: 2px solid var(--blanco); color: var(--blanco); border-radius: 10px; font: inherit; font-weight: 600; padding: 4px 12px; cursor: pointer; }
 
 /* Portada */
@@ -97,7 +97,8 @@ section { padding: 72px 0; }
 .demo-cabecera { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
 .demo-num { background: var(--morado); color: var(--blanco); font-weight: 700; border-radius: 12px; padding: 4px 12px; }
 .demo-cabecera h3 { font-size: 1.45rem; margin: 0; color: var(--morado-oscuro); }
-.mas-proyectos { font-size: 1.6rem; color: var(--morado-oscuro); margin: 40px 0 18px; }
+.video.video-pronto { aspect-ratio: auto; overflow: visible; background: none; }
+.etiqueta-pronto { display: inline-block; font-size: .82rem; font-weight: 700; color: var(--morado); background: var(--crema); border: 1px dashed var(--rosa); border-radius: 999px; padding: 4px 14px; }
 .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .demo dl { margin: 0; }
 .demo dt { font-weight: 700; color: var(--morado); margin-top: 12px; }
@@ -279,4 +280,15 @@ section { padding: 72px 0; }
   .retrato { width: 128px; justify-self: start; }
   .retrato img { border-width: 4px; }
   .ia-intro { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 420px) {
+  .cabecera .contenedor { gap: 8px; padding: 0 12px; }
+  .cabecera .nombre { font-size: .95rem; }
+  .boton-menu { padding: 4px 9px; font-size: .85rem; }
+  .icono-linkedin { min-width: 26px; }
+  .selector-idioma button { padding: 3px 7px; }
+}
+@media (max-width: 360px) {
+  .cabecera .icono-linkedin { display: none; }
 }
