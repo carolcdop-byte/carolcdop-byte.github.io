@@ -270,7 +270,7 @@ section { padding: 72px 0; }
 .portada .cifras { grid-area: cifras; }
 .retrato { grid-area: foto; justify-self: center; display: block; width: 220px; }
 .retrato img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid var(--amarillo); }
-.ia-intro { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: center; margin-bottom: 32px; }
+.ia-intro { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; margin-bottom: 32px; }
 .ia-intro .intro { margin: 0; }
 .foto-barcelona { margin: 0; }
 .foto-barcelona img { width: 100%; border-radius: var(--radio); }
@@ -280,6 +280,7 @@ section { padding: 72px 0; }
   .retrato { width: 128px; justify-self: start; }
   .retrato img { border-width: 4px; }
   .ia-intro { grid-template-columns: 1fr; gap: 24px; }
+  .foto-barcelona { width: 100%; max-width: 420px; justify-self: center; }
 }
 
 @media (max-width: 420px) {
