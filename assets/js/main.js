@@ -4,8 +4,8 @@
   var html = document.documentElement;
   var botonesIdioma = document.querySelectorAll("[data-idioma]");
   var titulos = {
-    es: "Carol de Oliveira · Salesforce Functional Lead",
-    en: "Carol de Oliveira · Salesforce Functional Lead"
+    es: "Carol de Oliveira · Business Analyst & Product Owner · Salesforce Functional Lead",
+    en: "Carol de Oliveira · Business Analyst & Product Owner · Salesforce Functional Lead"
   };
 
   function aplicar(lang) {
