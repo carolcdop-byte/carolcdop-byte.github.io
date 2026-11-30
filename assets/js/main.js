@@ -50,7 +50,7 @@
     return el;
   }
   function pintarVideos(lang) {
-    var conVideo = 0;
+    var conVideo = {}; // por clave: una demo puede tener su vídeo en dos sitios y cuenta una vez
     document.querySelectorAll("[data-video]").forEach(function (caja) {
       var id = idYoutube((VIDEOS[caja.getAttribute("data-video")] || {})[lang] || "");
       caja.textContent = ""; // al cambiar de idioma se quita el reproductor del otro
@@ -60,7 +60,7 @@
         caja.appendChild(texto("span", "etiqueta-pronto", lang === "es" ? "Vídeo próximamente" : "Video coming soon"));
         return;
       }
-      conVideo++;
+      conVideo[caja.getAttribute("data-video")] = true;
       var titulo = caja.getAttribute("data-titulo-" + lang);
       var b = document.createElement("button");
       b.type = "button";
@@ -84,7 +84,7 @@
     });
     // La cifra de la portada cuenta las demos con vídeo en el idioma activo
     var cifra = document.getElementById("cifra-videos");
-    if (cifra) cifra.textContent = conVideo;
+    if (cifra) cifra.textContent = Object.keys(conVideo).length;
   }
 
   aplicar(inicial);
