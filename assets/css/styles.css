@@ -257,6 +257,14 @@ section { padding: 72px 0; }
 .disponibilidad { color: var(--morado-oscuro); }
 .boton-morado { background: var(--morado); color: var(--blanco); }
 .boton-morado:hover { background: var(--morado-oscuro); color: var(--blanco); }
+.boton-contorno { border: 2px solid var(--morado); color: var(--morado); padding: 9px 20px; }
+.boton-contorno:hover { background: var(--morado); color: var(--blanco); }
+/* Revisión Org Detox («Trabaja conmigo») */
+.revision { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; background: var(--blanco);
+  border-left: 6px solid var(--amarillo); border-radius: var(--radio); box-shadow: var(--sombra); padding: 22px 24px; margin: 0 0 28px; }
+.revision p { margin: 0; flex: 1 1 420px; color: var(--texto); }
+.revision-precio { color: var(--morado); white-space: nowrap; }
+.revision-botones { display: flex; flex-wrap: wrap; gap: 10px 12px; }
 .icono-linkedin { color: var(--blanco); display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; }
 .icono-linkedin:hover { color: var(--amarillo); }
 .cabecera .contenedor { gap: 10px; }

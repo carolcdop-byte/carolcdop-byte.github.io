@@ -32,6 +32,12 @@
     });
   });
 
+  // Revisión Org Detox: enlaces normales en pestaña nueva (sin scripts de terceros)
+  document.querySelectorAll("[data-revision]").forEach(function (a) {
+    var url = typeof REVISION !== "undefined" ? REVISION[a.getAttribute("data-revision")] : "";
+    if (url) a.href = url; // si está vacío, queda el enlace escrito en el HTML
+  });
+
   // LinkedIn
   document.querySelectorAll("[data-linkedin]").forEach(function (a) {
     if (LINKEDIN_URL) a.href = LINKEDIN_URL; // si está vacío, queda el enlace escrito en el HTML
